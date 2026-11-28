@@ -13,6 +13,10 @@ an app or creates an account.
  Open Party Lab  Play With TV  HexStacker   irori   Pizza Peers   Codenames
 ```
 
+Sister project: [Cinema Home](https://github.com/RonakToprani/cinema-home), an ad-free native home screen for
+the same Fire TV (photo of the day, clock, weather, markets, radio) that launches Aero from its first tile.
+Kept as a separate repo on purpose.
+
 ## What's in here
 
 | Path | What it is |
