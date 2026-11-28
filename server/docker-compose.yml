@@ -1,0 +1,111 @@
+# Game Night: phone-controller party games for the TV.
+# Everything is reached through Caddy over HTTPS at https://${GN_HOST}:<port>
+# (GN_HOST is a local-ip.sh name that resolves to this server, so phones get a real
+# certificate, which iOS requires for motion sensors and secure WebSockets).
+#
+#   8088 hub (TV menu)        8101 Open Party Lab    8102 Play With TV
+#   8105 HexStacker Party     8106 irori             8107 Pizza Peers
+#   8108 Codenames           8109 Pocket Sports     8110 Swing Sports
+#   8111 Tennis Training
+#   8114 Matah               8115 Rumpus            8116 Razzia (quiz host)
+name: gamenight
+
+x-game: &game
+  restart: unless-stopped
+  networks: [games]
+  logging: { driver: local, options: { max-size: "5m", max-file: "2" } }
+
+services:
+  caddy:
+    <<: *game
+    build: ./caddy
+    environment:
+      GN_HOST: ${GN_HOST}
+    ports:
+      - "8088:8088"
+      - "8101-8116:8101-8116"
+    volumes:
+      - ./caddy:/etc/gamenight:ro
+      - ./hub:/srv/hub:ro
+      - ./src/swing-sports:/srv/swing-sports:ro
+      - certs:/certs
+      - caddy_data:/data
+
+  openpartylab:
+    <<: *game
+    build: { context: ./src/Open-Party-Lab, dockerfile: ../../docker/openpartylab.Dockerfile }
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      OPEN_PARTY_LAB_WEB_ROOT: artifacts/hosted/web
+      PUBLIC_CONTROLLER_ORIGIN: https://${GN_HOST}:8101/controller
+      ROOM_MAX_COUNT: "5"
+    volumes: [opl_data:/app/data]
+
+  playwithtv:
+    <<: *game
+    build: { context: ./src/playwithtv }
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      PUBLIC_URL: https://${GN_HOST}:8102
+      ALLOWED_ORIGINS: https://${GN_HOST}:8102
+      ADMIN_TOKEN: ${PWTV_ADMIN_TOKEN}
+      TRUST_PROXY_HOPS: "1"
+
+  hexstacker:
+    <<: *game
+    build: { context: ./src/HexStacker-Party }
+
+  irori:
+    <<: *game
+    build: { context: ./src/irori, dockerfile: ../../docker/irori.Dockerfile }
+
+  pizzapeers:
+    <<: *game
+    build: { context: ./src/pizza-peers, dockerfile: ../../docker/pizzapeers.Dockerfile }
+
+  codenames:
+    <<: *game
+    build: { context: ./src/codenames }
+
+  pocketsports:
+    <<: *game
+    build: { context: ./src/pocketsports, dockerfile: ../../docker/pocketsports.Dockerfile }
+
+  tennis:
+    <<: *game
+    build: { context: ./src/tennis-training, dockerfile: ../../docker/tennis.Dockerfile }
+    environment:
+      HOST_IP: ${GN_HOST}
+
+  # ---- Jackbox-style party games ----
+  matah:
+    <<: *game
+    build: { context: ./src/matah }
+    environment:
+      PUBLIC_ORIGIN: https://${GN_HOST}:8114
+      ALLOWED_ORIGINS: https://${GN_HOST}:8114
+      MATAH_TRUST_PROXY_HOPS: "1"
+
+  rumpus:
+    <<: *game
+    build: { context: ./src/rumpus }
+    environment:
+      PUBLIC_URL: https://${GN_HOST}:8115
+
+  razzia:
+    <<: *game
+    image: ralex91/razzia:latest
+    environment:
+      MANAGER_PASSWORD: ${RAZZIA_MANAGER_PASSWORD}
+    volumes: [razzia_config:/app/config]
+
+networks:
+  games: {}
+
+volumes:
+  certs: {}
+  caddy_data: {}
+  opl_data: {}
+  razzia_config: {}

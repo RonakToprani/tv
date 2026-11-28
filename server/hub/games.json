@@ -1,0 +1,108 @@
+{
+  "sections": [
+    {
+      "title": "Motion · swing your phone",
+      "games": [
+        {
+          "name": "Pocket Sports",
+          "port": 8109,
+          "blurb": "Wii-Sports style: tennis, bowling, golf, baseball, swordplay, tanks, ping pong + more",
+          "players": "1–4",
+          "icon": "ball"
+        },
+        {
+          "name": "Swing Sports",
+          "port": 8110,
+          "blurb": "Swing to play bowling, golf, home-run derby and tennis doubles",
+          "players": "1–6",
+          "icon": "swing"
+        },
+        {
+          "name": "Tennis Training",
+          "port": 8111,
+          "blurb": "First-person tennis: your phone is the racket, vs CPU",
+          "players": "1",
+          "icon": "ball"
+        }
+      ],
+      "accent": "lime"
+    },
+    {
+      "title": "Action & Shooters",
+      "games": [
+        {
+          "name": "Open Party Lab",
+          "port": 8101,
+          "blurb": "Artillery battles, gallery shooter, drift racing, arena survival, light cycles",
+          "players": "2–8",
+          "icon": "target"
+        },
+        {
+          "name": "Play With TV",
+          "port": 8102,
+          "blurb": "Fighting, racing, sword-swing rhythm, co-op action (phone = motion controller)",
+          "players": "1–8",
+          "icon": "swing"
+        },
+        {
+          "name": "HexStacker Party",
+          "port": 8105,
+          "blurb": "Falling-block battle royale",
+          "players": "1–8",
+          "icon": "blocks"
+        }
+      ],
+      "accent": "blue"
+    },
+    {
+      "title": "Party & Co-op",
+      "games": [
+        {
+          "name": "Matah",
+          "icon": "chat",
+          "port": 8114,
+          "blurb": "Quiplash-style quips, speed trivia and Fibbage-style bluffing; add your own prompts",
+          "players": "3–8"
+        },
+        {
+          "name": "Rumpus",
+          "icon": "cards",
+          "port": 8115,
+          "blurb": "Quiplash, Trivia Blast and Fibbage clones with a TV host screen",
+          "players": "3–8",
+          "path": "/host"
+        },
+        {
+          "name": "Razzia",
+          "icon": "quiz",
+          "port": 8116,
+          "blurb": "Kahoot-style quiz night: write your own quizzes, phones buzz in (host password in server/.env)",
+          "players": "1–20",
+          "path": "/manager"
+        },
+        {
+          "name": "irori",
+          "port": 8106,
+          "blurb": "Blade duel, bowling, tap race, quiz, card games",
+          "players": "1–8",
+          "icon": "swords"
+        },
+        {
+          "name": "Pizza Peers",
+          "port": 8107,
+          "blurb": "Chaotic co-op pizza kitchen",
+          "players": "2–8",
+          "icon": "pizza"
+        },
+        {
+          "name": "Codenames",
+          "port": 8108,
+          "blurb": "Team word-spy game",
+          "players": "4–10",
+          "icon": "spy"
+        }
+      ],
+      "accent": "violet"
+    }
+  ]
+}

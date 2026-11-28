@@ -1,0 +1,19 @@
+# secrets / local config
+.env
+server/.env
+*.key
+*.pem
+# game source checkouts (cloned on the server by setup)
+server/src/
+# android build output
+tv-app/.gradle/
+tv-app/build/
+tv-app/app/build/
+tv-app/local.properties
+*.apk
+.DS_Store
+tv-app/keystore/
+*.jks
+*.keystore
+tv-app/out/
+server/*.log

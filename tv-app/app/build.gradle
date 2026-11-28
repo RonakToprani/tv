@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+def hubUrl = project.findProperty('hubUrl') ?: 'https://10-0-0-79.local-ip.sh:8088/'
+// A stable sideload signing key (tv-app/keystore/, git-ignored). Without one every build gets a
+// random debug key and the TV refuses the update. Create it with:
+//   keytool -genkeypair -keystore keystore/gamenight.jks -alias gamenight -keyalg RSA -keysize 2048 \
+//     -validity 10000 -storepass gamenight -keypass gamenight -dname "CN=Game Night TV"
+def ks = rootProject.file('keystore/gamenight.jks')
+def ksPass = project.findProperty('ksPass') ?: 'gamenight'
+
+android {
+    namespace 'com.gamenight.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.gamenight.tv'
+        minSdk 22
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'HUB_URL', "\"${hubUrl}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (ks.exists()) {
+            sideload {
+                storeFile ks
+                storePassword ksPass
+                keyAlias 'gamenight'
+                keyPassword ksPass
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks.exists() ? signingConfigs.sideload : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

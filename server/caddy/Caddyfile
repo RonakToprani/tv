@@ -1,0 +1,140 @@
+{
+	auto_https off
+	admin localhost:2019
+}
+
+(gn_tls) {
+	tls /certs/server.pem /certs/server.key
+}
+
+# TV menu
+https://:8088 {
+	import gn_tls
+	root * /srv/hub
+	header Cache-Control "no-cache"
+	# same-origin health probes used by the menu's ready/offline badges
+	handle /up/8101 {
+		rewrite * /
+		reverse_proxy openpartylab:3000
+	}
+	handle /up/8102 {
+		rewrite * /
+		reverse_proxy playwithtv:8080
+	}
+	handle /up/8105 {
+		rewrite * /
+		reverse_proxy hexstacker:4000
+	}
+	handle /up/8106 {
+		rewrite * /
+		reverse_proxy irori:8787
+	}
+	handle /up/8107 {
+		rewrite * /
+		reverse_proxy pizzapeers:8888
+	}
+	handle /up/8108 {
+		rewrite * /
+		reverse_proxy codenames:9091
+	}
+	# static games are up whenever Caddy is
+	handle /up/8109 {
+		rewrite * /
+		reverse_proxy pocketsports:80
+	}
+	handle /up/8110 {
+		respond 200
+	}
+	handle /up/8111 {
+		rewrite * /
+		reverse_proxy https://tennis:8111 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+	handle /up/8114 {
+		rewrite * /
+		reverse_proxy matah:3001
+	}
+	handle /up/8115 {
+		rewrite * /
+		reverse_proxy rumpus:3000
+	}
+	handle /up/8116 {
+		rewrite * /
+		reverse_proxy razzia:3000
+	}
+	handle {
+		file_server
+	}
+}
+
+https://:8101 {
+	import gn_tls
+	reverse_proxy openpartylab:3000
+}
+
+https://:8102 {
+	import gn_tls
+	reverse_proxy playwithtv:8080
+}
+
+https://:8105 {
+	import gn_tls
+	reverse_proxy hexstacker:4000
+}
+
+https://:8106 {
+	import gn_tls
+	reverse_proxy irori:8787
+}
+
+https://:8107 {
+	import gn_tls
+	reverse_proxy pizzapeers:8888
+}
+
+https://:8108 {
+	import gn_tls
+	reverse_proxy codenames:9091
+}
+
+# Static motion-sports games (served straight from their repos)
+https://:8109 {
+	import gn_tls
+	reverse_proxy pocketsports:80
+}
+
+https://:8110 {
+	import gn_tls
+	root * /srv/swing-sports
+	file_server
+}
+
+# Tennis Training: its own server only speaks self-signed HTTPS internally
+https://:8111 {
+	import gn_tls
+	reverse_proxy https://tennis:8111 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+
+# Jackbox-style party games
+https://:8114 {
+	import gn_tls
+	reverse_proxy matah:3001
+}
+
+https://:8115 {
+	import gn_tls
+	reverse_proxy rumpus:3000
+}
+
+https://:8116 {
+	import gn_tls
+	reverse_proxy razzia:3000
+}
