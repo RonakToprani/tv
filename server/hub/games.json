@@ -22,7 +22,9 @@
           "port": 8111,
           "blurb": "First-person tennis: your phone is the racket, vs CPU",
           "players": "1",
-          "icon": "ball"
+          "icon": "racket",
+          "featured": true,
+          "kicker": "Featured · Motion"
         }
       ],
       "accent": "lime"
